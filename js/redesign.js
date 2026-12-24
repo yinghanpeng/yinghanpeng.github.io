@@ -1,351 +1,177 @@
 (function () {
-  const data = window.BLOG_DATA || { site: {}, posts: [] };
-  const site = data.site;
-  const posts = [...data.posts].sort((a, b) => b.date.localeCompare(a.date));
+  const { site, posts, topics } = window.BLOG_DATA;
   const root = document.documentElement;
   const app = document.getElementById('app');
   const progress = document.getElementById('reading-progress');
-  const route = document.body.dataset.route || 'home';
-  const postUrl = document.body.dataset.postUrl || '';
-  const archiveYear = document.body.dataset.archiveYear || '';
-  const archiveMonth = document.body.dataset.archiveMonth || '';
-
-  const state = {
-    searchOpen: false,
-    query: ''
-  };
+  const { route, postUrl, archiveYear, archiveMonth } = document.body.dataset;
+  const params = new URLSearchParams(location.search);
+  const topic = topics.find(t => t.id === params.get('topic'));
+  const article = posts.find(p => p.url === postUrl);
+  const archive = route === 'archive';
+  const period = [archiveYear, archiveMonth].filter(Boolean).join('-');
+  const inPeriod = posts.filter(p => p.date.startsWith(period));
+  const visible = inPeriod.filter(p => !topic || p.topics.includes(topic.id));
+  const state = { searchOpen: false, query: '' };
 
   function escapeHtml(value) {
     return String(value)
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;')
-      .replaceAll("'", '&#39;');
+      .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   }
 
-  function formatMonth(month) {
-    return `${month} 月`;
+  const paths = {
+    fde: 'M3 20V5l6-2 6 2 6-2v15l-6 2-6-2-6 2M9 3v15m6-13v15',
+    ontology: 'M12 2l4 3v4l-4 2-4-2V5zM8 8l-5 4v6l5 3 4-3v-7m0 7 4 3 5-3v-6l-5-4M3 12l5 3 4-2 4 2 5-3',
+    agent: 'M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2M12 7V3H9m-1 9v3m8-3v3',
+    coding: 'M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
+    langgraph: 'M3 3h6v6H3zM15 15h6v6h-6zM9 6h9v9M6 9v9h5',
+    enterprise: 'M4 21V4h10v17M2 21h20M14 9h6v12M8 8h2m-2 4h2m-2 4h2',
+    research: 'M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 6v15',
+    all: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    search: 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6',
+    arrow: 'M4 12h16m-6-6 6 6-6 6',
+    theme: 'M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M12 3v18M15 5v14m3-13v12'
+  };
+  function icon(name) {
+    return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[name] || paths.research}"/></svg>`;
   }
 
-  function unique(values) {
-    return [...new Set(values)];
+  function url(path, selected = topic, from = '') {
+    const query = new URLSearchParams();
+    if (selected) query.set('topic', selected.id);
+    if (from) query.set('from', from);
+    return escapeHtml(path + (query.size ? '?' + query : ''));
   }
 
-  function yearOf(post) {
-    return post.date.slice(0, 4);
+  const archivePath = period ? '/archives/' + period.replace('-', '/') + '/' : '/archives/';
+  const from = params.get('from');
+  const back = /^archives(\/\d{4}(\/\d{2})?)?$/.test(from) ? '/' + from + '/' : '/';
+  const postHref = p => url(p.url, topic, archive ? archivePath.slice(1, -1) : '');
+  const postTopics = p => p.topics.map(id => topics.find(t => t.id === id));
+
+  function links(p) {
+    return `<span class="topic-links">${postTopics(p).map(t =>
+      `<a href="${url(archive ? archivePath : '/', t)}">${escapeHtml(t.name)}</a>`).join('')}</span>`;
   }
 
-  function monthOf(post) {
-    return post.date.slice(5, 7);
+  function sidebar() {
+    const items = [null, ...topics].map(t => {
+      const count = t ? inPeriod.filter(p => p.topics.includes(t.id)).length : inPeriod.length;
+      if (!count && t !== topic) return '';
+      return `<a class="topic-option" href="${url(archive ? archivePath : '/', t)}" ${(topic || null) === t ? 'aria-current="true"' : ''}>
+        ${icon(t?.id || 'all')}${escapeHtml(t?.name || '全部文章')}<span>${count}</span></a>`;
+    }).join('');
+    const years = [...new Set(posts.map(p => p.date.slice(0, 4)))];
+    return `<aside class="topic-panel">
+      <nav aria-label="文章分组"><h2 class="utility-title">按主题浏览</h2><div class="topic-menu">${items}</div></nav>
+      ${article ? toc() : archive ? `<nav class="periods" aria-label="按时间浏览">
+        <a href="${url('/archives/')}">全部年份</a>
+        ${years.map(y => `<a href="${url('/archives/' + y + '/')}">${y} 年</a>`).join('')}
+      </nav>` : ''}
+    </aside>`;
   }
 
-  function activePost() {
-    return posts.find((post) => post.url === postUrl) || posts[0];
+  function toc() {
+    const doc = new DOMParser().parseFromString(article.contentHtml, 'text/html');
+    const headings = [...doc.querySelectorAll('h2[id]')];
+    return headings.length ? `<section class="toc"><h2 class="utility-title">文章目录</h2><ol class="toc-list">
+      ${headings.map(h => `<li><a href="#${escapeHtml(h.id)}">${escapeHtml(h.textContent)}</a></li>`).join('')}
+    </ol></section>` : '';
   }
 
-  function archivePosts() {
-    return posts.filter((post) => {
-      if (archiveYear && yearOf(post) !== archiveYear) return false;
-      if (archiveMonth && monthOf(post) !== archiveMonth) return false;
-      return true;
-    });
+  function card(p) {
+    return `<article class="post-card">
+      <div class="meta-line"><time class="post-date" datetime="${p.datetime}">${p.date}</time>${links(p)}</div>
+      <h2><a href="${postHref(p)}">${escapeHtml(p.title)}</a></h2>
+      <p>${escapeHtml(p.summary)}</p>
+      <div class="post-card-foot"><span>${p.minutes} 分钟阅读</span>
+        <a href="${postHref(p)}" aria-label="阅读${escapeHtml(p.title)}">阅读全文 ${icon('arrow')}</a></div>
+    </article>`;
   }
 
-  function archiveTitle(count) {
-    if (archiveYear && archiveMonth) {
-      return `${archiveYear} 年 ${formatMonth(archiveMonth)}归档`;
-    }
-    if (archiveYear) {
-      return `${archiveYear} 年归档`;
-    }
-    return '全部归档';
+  function timeline() {
+    const months = [...new Set(visible.map(p => p.date.slice(0, 7)))];
+    return `<div class="archive-list">${months.map(m => `
+      <section class="month-group">
+        <h2><a href="${url('/archives/' + m.replace('-', '/') + '/')}">${m.replace('-', ' 年 ')} 月</a></h2>
+        ${visible.filter(p => p.date.startsWith(m)).map(p => `
+          <article class="archive-item">
+            <time datetime="${p.datetime}">${p.date.slice(5)}</time>
+            <div><a href="${postHref(p)}">${escapeHtml(p.title)}</a>${links(p)}</div>
+          </article>`).join('')}
+      </section>`).join('')}</div>`;
   }
 
-  function archiveDescription(count) {
-    if (archiveYear && archiveMonth) {
-      return `${archiveYear} 年 ${formatMonth(archiveMonth)}共有 ${count} 篇文章。`;
-    }
-    if (archiveYear) {
-      return `${archiveYear} 年共有 ${count} 篇文章。`;
-    }
-    return `目前共计 ${posts.length} 篇文章。`;
+  function listing() {
+    const title = archive ? (period ? period.replace('-', ' 年 ') + (archiveMonth ? ' 月归档' : ' 年归档') : '文章归档') : '最新文章';
+    return `<section><header class="section-head"><div>
+      <h1>${topic ? escapeHtml(topic.name) : title}<span class="total">${visible.length} 篇</span></h1>
+      ${topic ? `<p>${archive ? title + ' · ' : ''}${escapeHtml(topic.description)}</p>` : ''}
+    </div></header>
+    ${!visible.length ? `<p class="empty-state">这段时间没有相关文章。<a href="${url('/archives/')}">查看全部年份</a></p>`
+      : archive ? timeline() : `<div class="post-list">${visible.map(card).join('')}</div>`}
+    </section>`;
   }
 
-  function allTags() {
-    return unique(posts.flatMap((post) => post.tags));
-  }
-
-  function activeNav(name) {
-    if (name === 'home') return route === 'home';
-    if (name === 'archives') return route === 'archive';
-    if (name === 'post') return route === 'post';
-    return false;
-  }
-
-  function renderTags(tags) {
-    return `
-      <ul class="pill-list">
-        ${tags.map((tag) => `<li><span class="pill">${escapeHtml(tag)}</span></li>`).join('')}
-      </ul>
-    `;
-  }
-
-  function renderPostCard(post, heading = 'h2') {
-    return `
-      <article class="post-card">
-        <div class="post-date">${escapeHtml(post.date)}</div>
-        <${heading}><a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a></${heading}>
-        <p>${escapeHtml(post.summary)}</p>
-        <div class="post-card-foot">
-          <div class="meta-line">
-            <span>${escapeHtml(String(post.minutes))} 分钟阅读</span>
-            <span>更新于 ${escapeHtml(post.updated)}</span>
-          </div>
-          ${renderTags(post.tags)}
+  function reading() {
+    const p = article;
+    return `<article class="article">
+      <header class="article-header">
+        <div class="meta-line"><time class="post-date" datetime="${p.datetime}">${p.date}</time>${links(p)}</div>
+        <h1>${escapeHtml(p.title)}</h1>
+        <p class="site-desc">${escapeHtml(p.summary)}</p>
+        <div class="meta-line byline">${p.minutes} 分钟阅读 · 更新于 ${p.updated}
+          <button class="plain-action" type="button" data-action="copy-link">复制链接</button>
         </div>
-      </article>
-    `;
-  }
-
-  function renderHome() {
-    return `
-      <section aria-labelledby="home-title">
-        <div class="section-head">
-          <div>
-            <h1 id="home-title">最新文章</h1>
-            <p>少一点装饰，多一点可读性。这里显示全部 ${posts.length} 篇文章，并与归档数据保持一致。</p>
-          </div>
-          <div class="inline-actions section-actions" aria-label="文章工具">
-            <a class="button" href="/archives/">归档</a>
-            <button class="button primary" type="button" data-action="open-search">搜索</button>
-          </div>
-        </div>
-
-        <div class="post-list">
-          ${posts.map((post) => renderPostCard(post)).join('')}
-        </div>
-      </section>
-    `;
-  }
-
-  function renderArticle() {
-    const post = activePost();
-    return `
-      <article class="article">
-        <header class="article-header">
-          <div class="meta-line">
-            <time class="post-date" datetime="${escapeHtml(post.datetime)}">${escapeHtml(post.date)}</time>
-            <span>更新于 ${escapeHtml(post.updated)}</span>
-            <span>${escapeHtml(String(post.minutes))} 分钟阅读</span>
-          </div>
-          <h1>${escapeHtml(post.title)}</h1>
-          <p class="site-desc">${escapeHtml(post.summary)}</p>
-          <div class="inline-actions" style="margin-top:18px">
-            <a class="button primary" href="/">返回首页</a>
-            <button class="button" type="button" data-action="copy-link">复制链接</button>
-          </div>
-        </header>
-
-        <div class="article-body">
-          ${post.contentHtml}
-        </div>
-
-        <footer class="article-footer">
-          ${renderTags(post.tags)}
-          <a class="plain-action" href="/archives/">查看全部归档</a>
-        </footer>
-      </article>
-    `;
-  }
-
-  function groupByYear(list) {
-    return list.reduce((groups, post) => {
-      const year = yearOf(post);
-      groups[year] = groups[year] || [];
-      groups[year].push(post);
-      return groups;
-    }, {});
-  }
-
-  function renderArchive() {
-    const filtered = archivePosts();
-    const groups = groupByYear(filtered);
-    const years = Object.keys(groups).sort((a, b) => b.localeCompare(a));
-
-    return `
-      <section aria-labelledby="archive-title">
-        <div class="section-head">
-          <div>
-            <h1 id="archive-title">${escapeHtml(archiveTitle(filtered.length))}</h1>
-            <p>${escapeHtml(archiveDescription(filtered.length))}</p>
-          </div>
-          <div class="inline-actions section-actions" aria-label="归档工具">
-            ${archiveYear ? '<a class="button" href="/archives/">全部归档</a>' : ''}
-            <button class="button primary" type="button" data-action="open-search">搜索</button>
-          </div>
-        </div>
-
-        ${filtered.length ? `
-          <div class="archive-list">
-            ${years.map((year) => `
-              <section class="year-block">
-                <strong>${escapeHtml(year)}</strong>
-                <div class="archive-items">
-                  ${groups[year].map((post) => `
-                    <article class="archive-item">
-                      <time datetime="${escapeHtml(post.datetime)}">${escapeHtml(post.date.slice(5))}</time>
-                      <a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a>
-                      <span class="pill">${escapeHtml(post.tags[0] || '文章')}</span>
-                    </article>
-                  `).join('')}
-                </div>
-              </section>
-            `).join('')}
-          </div>
-        ` : '<div class="empty-state">这个时间段还没有文章。</div>'}
-      </section>
-    `;
-  }
-
-  function currentMainContent() {
-    if (route === 'post') return renderArticle();
-    if (route === 'archive') return renderArchive();
-    return renderHome();
-  }
-
-  function renderToc() {
-    if (route !== 'post') {
-      const latest = posts.slice(0, 4);
-      return `
-        <section class="utility-section">
-          <h2 class="utility-title">最近文章</h2>
-          <ol class="toc-list">
-            ${latest.map((post) => `<li><a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a></li>`).join('')}
-          </ol>
-        </section>
-      `;
-    }
-
-    const post = activePost();
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(post.contentHtml, 'text/html');
-    const headings = [...doc.querySelectorAll('h2[id]')].map((heading) => ({
-      id: heading.id,
-      text: heading.textContent.trim()
-    }));
-
-    if (!headings.length) {
-      return `
-        <section class="utility-section">
-          <h2 class="utility-title">文章目录</h2>
-          <p class="site-desc">这篇文章暂时没有二级标题。</p>
-        </section>
-      `;
-    }
-
-    return `
-      <section class="utility-section">
-        <h2 class="utility-title">文章目录</h2>
-        <ol class="toc-list">
-          ${headings.map((heading) => `<li><a href="#${escapeHtml(heading.id)}">${escapeHtml(heading.text)}</a></li>`).join('')}
-        </ol>
-      </section>
-    `;
-  }
-
-  function renderUtilityPanel() {
-    return `
-      ${renderToc()}
-
-      <section class="utility-section">
-        <h2 class="utility-title">标签</h2>
-        ${renderTags(allTags())}
-      </section>
-
-      <section class="utility-section">
-        <h2 class="utility-title">站点状态</h2>
-        <p class="site-desc">${posts.length} 篇文章，${unique(posts.map(yearOf)).length} 个年份，${allTags().length} 个标签。</p>
-      </section>
-    `;
+      </header>
+      <div class="article-body">${p.contentHtml}</div>
+      <footer class="article-footer">
+        <ul class="pill-list">${p.tags.map(tag => `<li class="pill">${escapeHtml(tag)}</li>`).join('')}</ul>
+        <a class="plain-action" href="${url(back)}">← 返回${back !== '/' ? '归档' : escapeHtml(topic?.name || '首页')}</a>
+      </footer>
+    </article>`;
   }
 
   function renderSearchResults(query) {
-    const normalized = query.trim().toLowerCase();
-    const matches = posts.filter((post) => {
-      const haystack = [post.title, post.summary, post.date, post.updated, ...post.tags].join(' ').toLowerCase();
-      return haystack.includes(normalized);
+    const words = query.trim().toLowerCase().split(/\s+/);
+    const matches = visible.filter(p => {
+      const text = [p.title, p.summary, p.date, p.updated, ...p.tags, ...postTopics(p).map(t => t.name)].join(' ').toLowerCase();
+      return words.every(word => text.includes(word));
     });
-
-    if (!matches.length) {
-      return '<p class="site-desc">没有找到匹配的文章。</p>';
-    }
-
-    return matches.map((post) => `
-      <article class="search-result">
-        <h3><a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a></h3>
-        <p>${escapeHtml(post.summary)}</p>
-        <div class="meta-line">
-          <span>${escapeHtml(post.date)}</span>
-          <span>${escapeHtml(String(post.minutes))} 分钟阅读</span>
-        </div>
-      </article>
-    `).join('');
+    if (!matches.length) return '<p class="site-desc">没有找到匹配的文章。</p>';
+    return matches.map(p => `<article class="search-result">
+      <h3><a href="${postHref(p)}">${escapeHtml(p.title)}</a></h3>
+      <p>${escapeHtml(p.summary)}</p><div class="meta-line">${p.date}${links(p)}</div>
+    </article>`).join('');
   }
 
   function shell() {
-    const years = unique(posts.map(yearOf));
     return `
+      <header class="masthead">
+        <a class="identity" href="/"><img class="avatar" src="/images/image.jpg" alt="">${escapeHtml(site.name)}</a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="${url('/')}" ${route === 'home' ? 'aria-current="page"' : ''}>首页</a>
+          <a href="${url('/archives/')}" ${archive ? 'aria-current="page"' : ''}>归档</a>
+          <button type="button" data-action="open-search" aria-label="搜索">${icon('search')}<span>搜索</span></button>
+          <button type="button" data-action="toggle-theme" aria-label="切换浅色">${icon('theme')}</button>
+        </nav>
+      </header>
       <div class="site-layout">
-        <aside class="brand-panel">
-          <div class="brand-row">
-            <img class="avatar" src="/images/image.jpg" alt="${escapeHtml(site.author)}">
-            <div>
-              <p class="site-name">${escapeHtml(site.name)}</p>
-              <p class="site-desc">${escapeHtml(site.description)}</p>
-            </div>
-          </div>
-
-          <nav class="site-nav" aria-label="主导航">
-            <a class="nav-link" href="/" ${activeNav('home') ? 'aria-current="page"' : ''}>首页</a>
-            <a class="nav-link" href="/archives/" ${activeNav('archives') ? 'aria-current="page"' : ''}>归档</a>
-            <button class="nav-link" type="button" data-action="open-search">搜索</button>
-          </nav>
-
-          <div class="stat-row">
-            <div class="stat"><strong>${posts.length}</strong><span>文章</span></div>
-            <div class="stat"><strong>${years.length}</strong><span>年份</span></div>
-            <div class="stat"><strong>${allTags().length}</strong><span>标签</span></div>
-          </div>
-
-          <div class="side-actions">
-            <button class="button" type="button" data-action="toggle-theme">切换浅色</button>
-            <a class="button" href="https://github.com/yinghanpeng/yinghanpeng.github.io" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </aside>
-
+        ${sidebar()}
         <main class="content-panel" id="main-content">
-          ${currentMainContent()}
-          <footer class="site-footer">© 2026 ${escapeHtml(site.author)}. Powered by GitHub Pages.</footer>
+          ${article ? reading() : listing()}
+          <footer class="site-footer">© 2026 ${escapeHtml(site.author)} · <a href="https://github.com/yinghanpeng/yinghanpeng.github.io">GitHub</a></footer>
         </main>
-
-        <aside class="utility-panel">
-          ${renderUtilityPanel()}
-        </aside>
       </div>
-
       <section class="search-panel" id="search-panel" aria-hidden="true">
-        <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+        <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索文章">
           <div class="search-head">
-            <input class="search-box" id="search-box" type="search" placeholder="搜索文章、标签或关键词" autocomplete="off">
+            <input class="search-box" aria-label="搜索文章" id="search-box" type="search" placeholder="在${escapeHtml([period, topic?.name].filter(Boolean).join(' · ') || '全部文章')}中搜索" autocomplete="off">
             <button class="button" type="button" data-action="close-search">关闭</button>
           </div>
-          <div class="search-results" id="search-results" aria-live="polite">
-            ${renderSearchResults('')}
-          </div>
+          <div class="search-results" id="search-results" aria-live="polite">${renderSearchResults('')}</div>
         </div>
       </section>
-
       <button class="back-top" type="button" data-action="back-top" aria-label="回到顶部">↑</button>
     `;
   }
@@ -356,7 +182,8 @@
     root.classList.toggle('theme-dark', mode === 'dark');
     const themeButton = document.querySelector('[data-action="toggle-theme"]');
     if (themeButton) {
-      themeButton.textContent = mode === 'dark' ? '切换浅色' : '切换深色';
+      themeButton.title = mode === 'dark' ? '切换浅色' : '切换深色';
+      themeButton.setAttribute('aria-label', themeButton.title);
     }
     try {
       localStorage.setItem('blog-theme', mode);
@@ -367,6 +194,7 @@
 
   function openSearch() {
     state.searchOpen = true;
+    state.trigger = document.activeElement;
     const panel = document.getElementById('search-panel');
     const input = document.getElementById('search-box');
     panel.classList.add('is-open');
@@ -377,24 +205,25 @@
   function closeSearch() {
     state.searchOpen = false;
     const panel = document.getElementById('search-panel');
+    state.trigger?.focus();
     panel.classList.remove('is-open');
     panel.setAttribute('aria-hidden', 'true');
   }
 
   function copyCurrentLink(button) {
     const url = window.location.href;
-    const done = () => {
-      const original = button.textContent;
-      button.textContent = '已复制';
+    const done = (message = '已复制') => {
+      const original = '复制链接';
+      button.textContent = message;
       window.setTimeout(() => {
         button.textContent = original;
       }, 1200);
     };
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done).catch(done);
+      navigator.clipboard.writeText(url).then(() => done()).catch(() => done('请复制地址栏链接'));
     } else {
-      done();
+      done('请复制地址栏链接');
     }
   }
 
@@ -462,6 +291,7 @@
       preferredTheme = 'dark';
     }
     applyTheme(preferredTheme);
+    if (topic && !article) document.title = topic.name + ' | ' + document.title;
     app.innerHTML = shell();
     applyTheme(preferredTheme);
     bindEvents();

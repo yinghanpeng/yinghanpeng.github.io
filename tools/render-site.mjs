@@ -1,3 +1,4 @@
+import { topics, fallbackTopic, topicsFor } from './topics.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -7,10 +8,10 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
 function renderMarkdown(file) {
   return execFileSync(
-    'python3',
+    process.platform === 'win32' ? 'python' : 'python3',
     [join(root, 'tools/render-markdown.py'), join(root, file)],
-    { encoding: 'utf8' }
-  );
+    { encoding: 'utf8', env: { ...process.env, PYTHONUTF8: '1' } }
+  ).replaceAll('\r\n', '\n');
 }
 
 const site = {
@@ -23,6 +24,7 @@ const site = {
 const postDefinitions = JSON.parse(await readFile(join(root, 'content/posts.json'), 'utf8'));
 const posts = postDefinitions.map((post) => ({
   ...post,
+  topics: topicsFor(post),
   contentHtml: post.contentFormat === 'markdown'
     ? renderMarkdown(post.contentFile)
     : post.contentHtml
@@ -30,6 +32,9 @@ const posts = postDefinitions.map((post) => ({
 
 posts.sort((a, b) => b.date.localeCompare(a.date));
 
+const activeTopics = [...topics, fallbackTopic].filter(topic =>
+  posts.some(post => post.topics.includes(topic.id))
+);
 const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))];
 const months = [...new Set(posts.map((post) => post.date.slice(0, 7)))];
 const assetSources = await Promise.all([
@@ -37,9 +42,7 @@ const assetSources = await Promise.all([
   readFile(join(root, 'js/redesign.js'), 'utf8')
 ]);
 const assetVersion = [
-  posts
-    .map((post) => [post.url, post.date, post.updated, post.title].join('|'))
-    .join('||'),
+  JSON.stringify({ site, activeTopics, posts }),
   ...assetSources
 ]
   .join('||')
@@ -105,7 +108,11 @@ function escapeAttr(value) {
 }
 
 function escapeCdata(value) {
-  return String(value).replaceAll(']]>', ']]]]><![CDATA[>');
+  // Some older terminal transcripts contain ANSI color codes, invalid in XML 1.0.
+  return String(value)
+    .replace(/\x1b\[[0-9;]*m/g, '')
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '')
+    .replaceAll(']]>', ']]]]><![CDATA[>');
 }
 
 function routeAttrs(route) {
@@ -166,6 +173,7 @@ async function writeRootFile(relativePath, content) {
 
 const data = {
   site,
+  topics: activeTopics,
   posts: posts.map((post) => ({
     title: post.title,
     url: post.url,
@@ -175,6 +183,7 @@ const data = {
     updatedDatetime: post.updatedDatetime,
     summary: post.summary,
     tags: post.tags,
+    topics: post.topics,
     minutes: post.minutes,
     contentHtml: post.contentHtml.trim()
   }))
@@ -191,6 +200,7 @@ const searchXml = `<?xml version="1.0" encoding="utf-8"?>
 ${posts.map((post) => `  <entry>
     <title>${escapeHtml(post.title)}</title>
     <url>${escapeHtml(post.url)}</url>
+    <categories>${post.topics.map(id => `<category>${escapeHtml(activeTopics.find(t => t.id === id).name)}</category>`).join('')}</categories>
     <content><![CDATA[${escapeCdata(post.contentHtml.trim()).replace(/[ \t]+$/gm, '')}
 ]]></content>
   </entry>`).join('\n')}

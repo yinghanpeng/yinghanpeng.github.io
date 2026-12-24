@@ -1,8 +1,230 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>制造业 FDE 实战，一张新图纸怎么用到三套库？</title>
+    <url>/2026/12/24/fde-manufacturing/</url>
+    <categories><category>FDE</category><category>Ontology 本体论</category></categories>
+    <content><![CDATA[<blockquote>
+<p>原文导读 · 微信公众号「创社元AI」 · 2026-12-05</p>
+<p><a href="https://mp.weixin.qq.com/s/uztL2ObvoRbpjR5Mvw1KIQ">《FDE案例：制造业Agent三大库【本体库 · 知识库 · 规则库】可复用方案（附项目源代码）》</a></p>
+</blockquote>
+<h2 id="图纸改版以后-旧经验还能用吗">图纸改版以后，旧经验还能用吗？</h2>
+<p>工艺员拿到新版图纸，想知道以前的加工方案还能不能沿用。检索到一张相似的工艺卡很有帮助，但它对应哪个零件版本？用的材料是否相同？当年成立的条件今天还在吗？</p>
+<p>创社元AI 的手册覆盖了多个制造场景。初读时可以只追踪这一个问题，把三套库各自该给出的答案写在纸上。</p>
+<ul>
+<li><strong>本体库</strong>串起零件、图纸版本、材料、工序和设备，先确定讨论的是哪一件东西。</li>
+<li><strong>知识库</strong>找出工艺卡、历史案例和经验记录，标明出处与适用范围，方便工艺员回查。</li>
+<li><strong>规则库</strong>逐项检查已经确认的约束。缺少必要参数时，列出待补项，避免把相似案例直接当成批准依据。</li>
+</ul>
+<h2 id="用一对图纸验收">用一对图纸验收</h2>
+<p>准备一份已经审核的旧图，再准备一份只改变一个关键条件的新图。先看系统能否解释旧方案当时为什么可用，再看它能否指出新图上哪项判断需要重新确认。</p>
+<p>试点复盘时，可以把查错版本、没找到依据和规则冲突分别交给相应的维护人。原文附有实现示例，现场使用前仍需由负责工艺的人员按本厂文件核定规则和参数。</p>
+]]></content>
+  </entry>
+  <entry>
+    <title>一份病历有三种写法，医疗本体该从哪里建起？</title>
+    <url>/2026/12/24/healthcare-ontology/</url>
+    <categories><category>Ontology 本体论</category><category>企业 AI</category></categories>
+    <content><![CDATA[<blockquote>
+<p>原文导读 · 微信公众号「Alpha Flow」 · 2026-12-22</p>
+<p><a href="https://mp.weixin.qq.com/s/WBzKSsD3drfdCPrq-1vfbw">《2027中国医疗行业本体建设指南，一文说清医疗本体到底该怎么做》</a></p>
+</blockquote>
+<h2 id="从一份记录往回查">从一份记录往回查</h2>
+<p>医生在病历里写下一段诊断，编码员根据分类标准填报，结算系统再把编码送进分组程序。三处记录即使指向同一次住院，也不能直接拿其中一列覆盖另外两列。结算结果经过了哪些转换，单看最后的值很难还原。</p>
+<p>Alpha Flow 这份指南值得先读身份对齐和术语映射两部分。把不同系统里的就诊记录连到一起，才能判断眼前的差异来自用词、记录时间，还是关联了另一条记录。</p>
+<h2 id="一张映射表要经得起哪些追问">一张映射表要经得起哪些追问？</h2>
+<ul>
+<li>保留原始表述和来源系统。遇到多种可能解释，能否回到原始上下文？</li>
+<li>记录目标概念、标准版本和审核依据。字典升级后，能否复现旧报表？</li>
+<li>为无法确定的映射留下复核入口。谁做过判断，修改影响了哪些下游使用方？</li>
+</ul>
+<p>可以把验收范围缩到一个经常引起对账分歧的字段。让三个系统的负责人各自解释同一条脱敏样例，再用建好的模型重走一遍。仍要靠电话询问的那一步，就是下一处需要补充的定义。</p>
+]]></content>
+  </entry>
+  <entry>
+    <title>淘宝的研发 Agent 如何交接一项跨系统需求？</title>
+    <url>/2026/12/24/taobao-agent-delivery/</url>
+    <categories><category>AI 编程</category><category>Agent 工程</category></categories>
+    <content><![CDATA[<blockquote>
+<p>原文导读 · 微信公众号「千问AI平台」 · 2026-12-18</p>
+<p><a href="https://mp.weixin.qq.com/s/GIFC1_xZw5BvIQF6l5-lVg">《从辅助编码到 Agent 主导交付：“懂淘宝技术”的 AI 原生研发系统实战》</a></p>
+</blockquote>
+<h2 id="一个按钮背后有多少系统">一个按钮背后有多少系统？</h2>
+<p>直播活动里，用户领卡后可以零元付定。页面上的操作很短，背后却要处理出资、投放、领取、核销和逆向流程。单个沙盒很难把这些系统全部跑起来。此时编程 Agent 提交了代码，团队依据什么决定能否往下走？</p>
+<p>千问 AI 平台的文章给出了一个观察角度。沿着每次交接，检查下一位参与者拿到了什么，以及谁有权判定这份产物合格。</p>
+<h2 id="把验收条件放到并行开发之前">把验收条件放到并行开发之前</h2>
+<p>先由人和需求智能体确认交互原型、需求说明和验收条件。前后端随后可以并行实现，用例生成也能独立展开。负责验收的智能体在只读环境检查产物，减少开发者自己给自己打分的偏差。</p>
+<p>当完整仿真暂时不可用，团队用已有实现作参照，把评审项细化到可以沿调用链核查的行为。这类检查能提早发现遗漏，动态回归仍要验证实际执行结果。</p>
+<p>读这篇案例可以带一个问题：如果把“领卡成功”改成“重复领取也只发一次”，需求、代码和用例里分别要多交付什么证据？沿这条线读，比记住每个智能体的名称更容易看清分工。</p>
+]]></content>
+  </entry>
+  <entry>
+    <title>钱扣了，订单没动，FDE 如何把一次排障做成可复用的工具？</title>
+    <url>/2026/12/24/fde-order-recovery/</url>
+    <categories><category>FDE</category><category>Ontology 本体论</category><category>Agent 工程</category></categories>
+    <content><![CDATA[<blockquote>
+<p>原文导读 · 微信公众号「架构师带你玩转AI」 · 2026-12-04</p>
+<p><a href="https://mp.weixin.qq.com/s/pqzlVn__F8UPJC6HKPQQPw">《一文搞懂企业 AI 架构：Ontology + LLM Wiki + Markdown-first + AI Agent + Harness + FDE》</a></p>
+</blockquote>
+<h2 id="同一句-重试一下-背后有几种状态">同一句“重试一下”，背后有几种状态？</h2>
+<p>支付已经成功，订单长时间没有进展。可能履约事件丢了，也可能履约单已生成，只是状态回传延迟。对后一种情况再发起一次创建请求，反而会把排障变成新的事故。</p>
+<p>这篇架构文用一笔订单解释 FDE 在现场要带走什么。先请业务人员演示判断过程，记录支付流水、订单和履约任务之间的关联方式。把例外处理写进可审阅的 Markdown 文档，再由知识库把规则关联到案例。Agent 才有依据判断下一步还缺什么证据。</p>
+<h2 id="把-重放事件-拆成三段">把“重放事件”拆成三段</h2>
+<ol>
+<li><strong>执行前</strong>，查明支付和履约状态，校验权限、作用范围与幂等键。如果证据相互冲突，暂停并交给人处理。</li>
+<li><strong>执行时</strong>，由 Harness 限制可调用的动作，记录本次输入和操作标识。</li>
+<li><strong>执行后</strong>，重新查询履约单和订单状态。接口返回成功，只能证明请求得到响应。</li>
+</ol>
+<p>换到第二家客户时，可以保留这套检查顺序和失败用例，把字段映射、审批条件与系统连接方式单独替换。这也给项目复盘提供了一个具体问题：下一次接入还要重写哪几步？</p>
+]]></content>
+  </entry>
+  <entry>
+    <title>周日下单、周一付款，这笔订单算哪一周？</title>
+    <url>/2026/12/24/taobao-instant-ontology/</url>
+    <categories><category>Ontology 本体论</category><category>企业 AI</category></categories>
+    <content><![CDATA[<blockquote>
+<p>原文导读 · 微信公众号「阿里技术」 · 2026-11-18</p>
+<p><a href="https://mp.weixin.qq.com/s/YRzW4duU_YQxl3WRTvedqA">《淘宝闪购本体平台：让人与 AI Agent 共用一份实时可信的业务知识》</a></p>
+</blockquote>
+<h2 id="两份周报都能算对">两份周报都能算对</h2>
+<p>一家门店想看上周订单量。按下单时间统计，周日那笔订单属于上周。按付款时间统计，它就到了本周。分析师可以回头问业务负责人，自动生成周报的 Agent 需要能查到这家门店适用的定义。</p>
+<p>阿里技术的案例把定义、确认人、版本和适用场景放在一起。业务方决定采用什么口径，平台负责保存这次选择，让后续使用者能追到依据。</p>
+<h2 id="定义确认后-还有两处容易出错">定义确认后，还有两处容易出错</h2>
+<p><strong>审批通过，查询端却还没更新。</strong> 如果审批回调丢失，系统需要核对停留在中间状态的记录，补做发布。同一条变更重复处理时，不能平白多出一个版本。</p>
+<p><strong>模型更新，检索范围悄悄扩大。</strong> 团队把某个场景能访问的对象和关系固定为子图快照。这样，其他团队调整底层关系时，当前场景的边界不会随之漂移。</p>
+<p>可以拿跨周订单做一次回放。要求系统同时返回统计结果、采用的时间字段和当时生效的定义。等下一次口径变更，再用旧版重算，看看上次周报能否复现。</p>
+]]></content>
+  </entry>
+  <entry>
+    <title>EvoOntology 如何从一次失败查询中学到东西？</title>
+    <url>/2026/12/24/evoontology-trajectory/</url>
+    <categories><category>Ontology 本体论</category><category>Agent 工程</category><category>AI 基础与研究</category></categories>
+    <content><![CDATA[<blockquote>
+<p>原文导读 · 微信公众号「塔罗烩」 · 2026-12-03</p>
+<p><a href="https://mp.weixin.qq.com/s/LVOz9PU2Za7UqN6yvQ1OMA">《EvoOntology：从企业本体驱动的Agent构建到本体RSI进化路径》</a></p>
+</blockquote>
+<h2 id="同一个错误-三种修法">同一个错误，三种修法</h2>
+<p>设想 Agent 算错了活跃客户数。它可能根本没查到“活跃”的定义，也可能查到了过期字段，还可能拿到正确线索却跳过了核实。只把正确答案补到提示词里，很难知道下一次能否避开同一个坑。</p>
+<p>塔罗烩解读的 EvoOntology 把可维护的内容分成三层。Content 保存业务概念、映射和证据，Schema 约束这些内容能怎样表达，Tool 决定智能体能按什么方式查询。三层分开后，排查时就有了具体落点。</p>
+<h2 id="怎样决定一次修订值不值得留">怎样决定一次修订值不值得留？</h2>
+<p>先从真实任务和数据中建立初始映射，留下可以重新执行的证据。失败时回放查询轨迹，找到第一次偏离预期的位置，再提出一项范围明确的改动。</p>
+<p>接着让旧版和候选版处理同一批任务，逐题对照得失。修好了活跃客户，却让沉默客户的统计退步，平均分可能掩盖这种交换。保留逐题结果和回滚路径，才能判断该合并、缩小改动，还是放弃这次修订。</p>
+<p>这也给“自进化”划定了边界。自动产生修改建议很容易，持续证明它没有破坏已经可用的查询才难。</p>
+]]></content>
+  </entry>
+  <entry>
+    <title>RSI 读论文笔记，怎样识别一次虚假的自我提升？</title>
+    <url>/2026/12/24/rsi-evaluation/</url>
+    <categories><category>AI 基础与研究</category><category>Agent 工程</category></categories>
+    <content><![CDATA[<blockquote>
+<p>原文导读 · 微信公众号「AI元时代」 · 2026-11-25</p>
+<p><a href="https://mp.weixin.qq.com/s/aA35WZw56-SnIw8sjFZVCg">《这篇 RSI（递归自进化）年度总结写得很好，推荐收藏！》</a></p>
+</blockquote>
+<h2 id="最高分版本为什么值得再测一次">最高分版本为什么值得再测一次？</h2>
+<p>让一个 Agent 提出十种改法，每种都跑一遍，再选出得分最高的版本。即使十个版本的真实水平相近，抽到更容易的样例或碰巧生成一次好答案的版本也更容易胜出。拿这次成绩直接报告提升，会把一部分运气算成能力。</p>
+<p>AI元时代整理的这份论文清单，可以沿着“谁在改、谁在选、谁来验收”三条线读。系统能自己修改提示、工具或改进流程，体现的是自主程度。它在陌生任务上能否稳定受益，还需要另一组证据。</p>
+<h2 id="给下一轮实验留一张对照表">给下一轮实验留一张对照表</h2>
+<table>
+<thead>
+<tr>
+<th>观察到的变化</th>
+<th>下一步怎么复查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新版得分高，调用也更多</td>
+<td>限制相同预算，重跑新旧两版</td>
+</tr>
+<tr>
+<td>连续筛选后开发集持续上涨</td>
+<td>留一组从未参与筛选的任务做终验</td>
+</tr>
+<tr>
+<td>自动评分上涨，人工体验没变</td>
+<td>用人工核对过的样例检查评分器偏好</td>
+</tr>
+</tbody>
+</table>
+<p>最后还可以拆开统计两类失败。超时和循环往往提示执行流程有问题，按时交卷却答错则需要继续查知识、推理或判分。混在一个平均分里，很难决定下一轮该改哪里。</p>
+]]></content>
+  </entry>
+  <entry>
+    <title>给每个岗位配上 AI，团队还会在哪儿等？</title>
+    <url>/2026/12/24/ai-team-workflow/</url>
+    <categories><category>企业 AI</category><category>AI 编程</category></categories>
+    <content><![CDATA[<blockquote>
+<p>原文导读 · 微信公众号「词元无限」 · 2026-12-18</p>
+<p><a href="https://mp.weixin.qq.com/s/TlLNlPYBZ8e6nP5z06zDVA">《词元无限CTO王伟回到清华授课：从个体智能到组织智能，AI将如何重塑企业？》</a></p>
+</blockquote>
+<h2 id="一段顺利编译的代码漏了什么">一段顺利编译的代码漏了什么？</h2>
+<p>分享里有个银行软件的例子。生成的开户逻辑看起来条理分明，逐条审查却发现，有必须核对的条件被遗漏，另一些条件则找不到制度依据。编译器能检查语法，评审人还要知道“本来应该有哪些条件”。</p>
+<p>资深架构师通常会顺着模块依赖找到旧实现，再回查当年的需求。词元无限尝试用 DeepMap 记录这些联系。对评审最有价值的产物，是一份能从业务规则跳到实现和用例的索引。</p>
+<h2 id="把一次故障修复画出来">把一次故障修复画出来</h2>
+<p>假设故障已经定位，测试失败后，测试智能体能否把堆栈和复现条件直接送回编程智能体？在哪个节点需要人判断业务影响？哪一步还得等人转述消息？</p>
+<p>复盘时可以在流程图上分别标出处理时间和等待时间。若编码已经缩短到几分钟，需求解释和验收依然横跨两天，下一轮试验就有了明确的观察对象。用同类需求从提出到验收的总时长追踪变化，比统计每个人调用了多少次模型更贴近团队的目标。</p>
+]]></content>
+  </entry>
+  <entry>
+    <title>上海银行的本体探索，怎样把专家判断写成可检验的规则？</title>
+    <url>/2026/12/24/bank-ontology/</url>
+    <categories><category>Ontology 本体论</category><category>企业 AI</category></categories>
+    <content><![CDATA[<blockquote>
+<p>原文导读 · 微信公众号「智墨水」 · 2026-12-08</p>
+<p><a href="https://mp.weixin.qq.com/s/_imD4Ibb-ta3CeGikE1WhA">《本体论在上海银行的应用探索》</a></p>
+</blockquote>
+<h2 id="文档目录能帮谁找到答案">文档目录能帮谁找到答案？</h2>
+<p>同一项业务可能散落在产品介绍、操作办法和例外条款里。熟悉业务的人知道先读哪份、遇到冲突再找谁。手机银行的对话系统接到一句口语提问时，却可能连用户在说哪一个业务对象都没有确定。</p>
+<p>智墨水这篇分享把团队的工作分成几层。先给业务概念下定义，再记录概念间的关系，最后把可以明确判断的条件写成约束。如此一来，意图识别选错对象和答案违反规则，就能分开排查。</p>
+<h2 id="从一次改判开始收集知识">从一次改判开始收集知识</h2>
+<p>让专家一次写完全部经验很难。可以挑一个专家刚刚纠正过的回答，请他指出决定性的那条信息。随后改掉一个条件，再问结论是否改变。把这一对样例与规则一起保存，日后就可以重跑。</p>
+<p>原分享也留下了疑问：表现稳定究竟来自哪一处约束？做验证时，可以分别记录检索命中、对象选择和最终校验结果。即使最终答案一样，这些记录也能揭示系统是在前面理解了问题，还是到最后才拦下了错误。</p>
+]]></content>
+  </entry>
+  <entry>
+    <title>物料延期会影响哪些订单？拆开看 Ontology、GraphRAG 与 Wiki</title>
+    <url>/2026/12/24/ontology-graphrag/</url>
+    <categories><category>Ontology 本体论</category><category>AI 基础与研究</category></categories>
+    <content><![CDATA[<blockquote>
+<p>原文导读 · 微信公众号「架构师带你玩转AI」 · 2026-12-01</p>
+<p><a href="https://mp.weixin.qq.com/s/4YqVCKJjyRRz1RX5k_QUzw">《一文搞懂 Ontology 技术架构：RDF、OWL、LLM Wiki 知识库、GraphRAG 知识图谱》</a></p>
+</blockquote>
+<h2 id="顺着延期通知走一遍">顺着延期通知走一遍</h2>
+<p>通知说某种电池材料可能晚到。采购想找合同条款，计划员想知道受影响的订单，生产负责人还得判断能否换料。三个人拿到同一份检索结果，下一步要做的事各不相同。</p>
+<ol>
+<li><strong>找依据。</strong> 用 Wiki 整理通知、合同和替代规范，保留原始出处与生效时间。</li>
+<li><strong>找影响范围。</strong> 沿供应商、物料、产品、计划和订单之间的关系检索，让 GraphRAG 把相关路径交给模型解释。</li>
+<li><strong>查适用范围。</strong> 用本体区分“用途相近”“候选替代”和“已批准替代”。再查业务系统，核对当前库存和计划状态。</li>
+</ol>
+<h2 id="rdf-和-owl-在哪一步出现">RDF 和 OWL 在哪一步出现？</h2>
+<p>把“产品 A 使用物料 X”表达为主语、谓语、宾语，就有了一条 RDF 事实。OWL 可以进一步描述类别和关系的含义，支持依据已声明的公理推理。批准记录依然要有来源。</p>
+<p>读完可以用一个反例检验设计。两种物料规格相似，其中一种只获准用于另一条产线。系统若能列出候选项，同时说清本次生产还缺哪条批准依据，这几层信息就真正配合起来了。</p>
+]]></content>
+  </entry>
+  <entry>
+    <title>一列数据什么时候值得建成一个业务对象？</title>
+    <url>/2026/12/24/data-platform-ontology/</url>
+    <categories><category>Ontology 本体论</category><category>AI 基础与研究</category></categories>
+    <content><![CDATA[<blockquote>
+<p>原文导读 · 微信公众号「智透圈」 · 2026-12-04</p>
+<p><a href="https://mp.weixin.qq.com/s/oSomuvOHjnhKm4-wo01WkQ">《数据平台的「本体」到底是什么》</a></p>
+</blockquote>
+<h2 id="区域-只有一列-为什么还要单独建模">“区域”只有一列，为什么还要单独建模？</h2>
+<p>智透圈介绍了 Kurt Buhler 对 Fabric 和 Databricks 的分析。最有启发的例子是区域。只想按区域汇总销售额时，报表里有一列区域名就够了。接着有人问，谁负责这个区域，哪些站点归他管？此时两条关系需要共同指向一个能被识别的对象。</p>
+<p>同样的推理也能反过来用。一张发票可以对应一张表，大客户可以由客户类型的某个取值选出。建模时如果坚持每张表只对应一种实体，就很难解释后一个例子。</p>
+<h2 id="用三个问题检查模型">用三个问题检查模型</h2>
+<ul>
+<li>这个概念能否在不同报表和系统中被稳定地指认？</li>
+<li>哪些关系需要独立维护，谁能确认它们的含义？</li>
+<li>哪些值要通过计算得到，例如发票未结余额？计算口径现在由谁维护？</li>
+</ul>
+<p>一个实用的小练习是把区域负责人调动一次。检查查询能否找到新负责人，再看历史报表是否仍能解释过去的归属。这个动作很快就会暴露哪些定义还藏在报表脚本里。</p>
+]]></content>
+  </entry>
+  <entry>
     <title>重磅！麦肯锡2026 AI报告：80%说个人效率提高，企业价值为什么还没跟上？</title>
     <url>/2026/09/21/mckinsey-ai-2026-roi/</url>
+    <categories><category>FDE</category><category>企业 AI</category></categories>
     <content><![CDATA[<blockquote>
 <p>本文转自微信公众号「AFNFDE FDE脑洞局」，2026年8月27日发布。
 原文链接：<a href="https://mp.weixin.qq.com/s/PA4EZ0L68UvqISCRrok4yw">https://mp.weixin.qq.com/s/PA4EZ0L68UvqISCRrok4yw</a></p>
@@ -199,6 +421,7 @@
   <entry>
     <title>大模型进入行业，垂类公司还能靠什么赚钱？</title>
     <url>/2026/09/17/ai-vertical-companies/</url>
+    <categories><category>FDE</category><category>企业 AI</category></categories>
     <content><![CDATA[<blockquote>
 <p>本文转自微信公众号「AFNFDE FDE脑洞局」，2026年9月15日发布。
 原文链接：<a href="https://mp.weixin.qq.com/s/U1qpAJTE_VnP3_CFjNgpWQ">https://mp.weixin.qq.com/s/U1qpAJTE_VnP3_CFjNgpWQ</a></p>
@@ -280,6 +503,7 @@
   <entry>
     <title>agent工程对于模型幻觉问题的思考</title>
     <url>/2026/07/26/agent-hallucination-engineering/</url>
+    <categories><category>Agent 工程</category></categories>
     <content><![CDATA[<p>我理解模型幻觉不能只从某一个环节去思考，更不能简单归结为“模型答错了”。在 Agent 工程中，应该把观察范围拉长到整个决策生命周期：Agent 处于什么状态、接收了什么信息、做出了什么判断、调用了什么工具、如何理解工具结果，以及最终怎样组织输出。</p>
 <p>很多幻觉并不是在最后生成答案时突然出现的，而是前面的某个环节已经产生偏差。错误状态会带来错误判断，错误判断会触发错误动作，错误动作又会形成错误观察，最后模型只是把整条错误链路组织成了一个看起来合理的答案。</p>
 <p>因此，治理幻觉的关键不是寻找某一个“万能开关”，而是检查整个 Agent 系统的证据链、状态链和决策链。</p>
@@ -410,6 +634,7 @@
   <entry>
     <title>claude code源码之记忆系统设计</title>
     <url>/2026/07/22/claude-code-memory-system/</url>
+    <categories><category>AI 编程</category><category>Agent 工程</category></categories>
     <content><![CDATA[<h2 id="指令记忆-claude-md-多层规则">指令记忆（CLAUDE.md 多层规则）</h2>
 <ul>
 <li>四层优先级（全局 managed → 用户 home → 项目 CLAUDE.md → 本地 claude.local.md）、就近文件优先级更高、<code>@include</code> 递归 5 层 + 循环检测、path 条件匹配 glob 规则、子目录嵌套规则自动加载全部属实。</li>
@@ -505,6 +730,7 @@ calculateMessageToKeepIndex 算法自动计算：
   <entry>
     <title>在外网发现的一篇很好的文章- AI ENGINEERING</title>
     <url>/2026/07/15/ai-engineering-pdf-note/</url>
+    <categories><category>AI 基础与研究</category></categories>
     <content><![CDATA[<h2 id="attachment">附件说明</h2>
       <p>在外网发现了一份很不错的 <strong>AI Engineering</strong> 资料，这里先存一份到博客里，方便后面直接打开查看。</p>
       <p>附件文件：<a href="/files/pdf/ai-engineering-guidebook.pdf" target="_blank" rel="noopener noreferrer">AI Engineering Guidebook.pdf</a></p>
@@ -517,6 +743,7 @@ calculateMessageToKeepIndex 算法自动计算：
   <entry>
     <title>转载阅读：Harness 工程之道，Skill 原理与最佳实践</title>
     <url>/2026/07/01/skill-engineering-reading/</url>
+    <categories><category>Agent 工程</category><category>AI 编程</category></categories>
     <content><![CDATA[<h2 id="copyright">转载说明</h2>
       <p>本文为转载阅读记录，不是原文全文搬运。原文来自公众号「阿里云开发者」，标题为《Harness 工程之道：Skill 原理与最佳实践》，发布时间为 2026-07-01。</p>
       <p>原文地址：<a href="https://mp.weixin.qq.com/s/yo2f5edeNNkYtCte9P0yhQ" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/yo2f5edeNNkYtCte9P0yhQ</a></p>
@@ -549,6 +776,7 @@ calculateMessageToKeepIndex 算法自动计算：
   <entry>
     <title>转载阅读：开启 Harness Engineering 探索之旅</title>
     <url>/2026/06/29/harness-engineering-reading/</url>
+    <categories><category>Agent 工程</category><category>AI 编程</category></categories>
     <content><![CDATA[<h2 id="copyright">转载说明</h2>
       <p>本文为转载阅读记录，不是原文全文搬运。原文来自公众号「腾讯技术工程」，标题为《开启Harness Engineering探索之旅》，发布时间为 2026-06-29。</p>
       <p>原文地址：<a href="https://mp.weixin.qq.com/s/uhc7_-0Vm_cw9p17b9VyJA" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/uhc7_-0Vm_cw9p17b9VyJA</a></p>
@@ -581,6 +809,7 @@ calculateMessageToKeepIndex 算法自动计算：
   <entry>
     <title>AI 核心概念十图速览</title>
     <url>/2026/06/29/ai-concepts-gallery/</url>
+    <categories><category>AI 基础与研究</category></categories>
     <content><![CDATA[<h2 id="overview">这篇内容放什么</h2>
       <p>把这 10 张图集中整理成一篇博客，方便后面统一回看、转发和收藏。内容覆盖了 AI Agent 常见的一组核心概念：MCP、RAG、Function Calling、Context Engineering、Memory、Planning、Workflow vs Agent、Multi-Agent、Model Architecture 和 Reinforcement Learning。</p>
       <p>这些图本身已经很完整，所以正文不额外展开大段解释，主要保留一个清晰的浏览顺序。后面如果你想，我也可以继续把这篇扩成“每张图配一段自己的理解”的版本。</p>
@@ -634,6 +863,7 @@ calculateMessageToKeepIndex 算法自动计算：
   <entry>
     <title>转载阅读：去哪儿网 AI Coding 研发平台实践</title>
     <url>/2026/06/27/qunar-ai-coding-platform-reading/</url>
+    <categories><category>AI 编程</category></categories>
     <content><![CDATA[<h2 id="copyright">转载说明</h2>
       <p>本文为转载阅读记录，不是原文全文搬运。原文来自公众号「无处不在的技术」，标题为《精华：去哪儿网AI Coding研发平台实践，值得读三遍的样本》，发布时间为 2026-06-24。</p>
       <p>原文地址：<a href="https://mp.weixin.qq.com/s/Ug_fMuGkQmM4tECUbpfXOg" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/Ug_fMuGkQmM4tECUbpfXOg</a></p>
@@ -666,6 +896,7 @@ calculateMessageToKeepIndex 算法自动计算：
   <entry>
     <title>转载阅读：Loop Engineering 概念解析、思考与实践</title>
     <url>/2026/06/18/loop-engineering-reading/</url>
+    <categories><category>Agent 工程</category></categories>
     <content><![CDATA[<h2 id="copyright">转载说明</h2>
       <p>本文为转载阅读记录，不是原文全文搬运。原文来自公众号「阿里技术」，标题为《Loop Engineering 概念解析、思考与实践》，发布时间为 2026-06-18。</p>
       <p>原文地址：<a href="https://mp.weixin.qq.com/s/ael7aIEoomk4AU84E-mpGg" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/ael7aIEoomk4AU84E-mpGg</a></p>
@@ -697,6 +928,7 @@ calculateMessageToKeepIndex 算法自动计算：
   <entry>
     <title>转载阅读：从0到1搭建 Agent</title>
     <url>/2026/05/22/agent-from-zero-to-one-reading/</url>
+    <categories><category>Agent 工程</category></categories>
     <content><![CDATA[<h2 id="copyright">转载说明</h2>
       <p>本文为转载阅读记录，不是原文全文搬运。原文来自公众号「阿里技术」，标题为《从0到1搭建 Agent ：Agent 原理分析及个人助手实践（长文干货）》，发布时间为 2026-05-21。</p>
       <p>原文地址：<a href="https://mp.weixin.qq.com/s/ILX8GGETM84-_rQssCZhwQ" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/ILX8GGETM84-_rQssCZhwQ</a></p>
@@ -728,6 +960,7 @@ calculateMessageToKeepIndex 算法自动计算：
   <entry>
     <title>05-LangGraph高级特性</title>
     <url>/2025/05/28/langgraph-advanced-features/</url>
+    <categories><category>LangGraph</category></categories>
     <content><![CDATA[<h1 id="11-流式执行">11. 流式执行</h1>
 <h2 id="11-1-概述">11.1. 概述</h2>
 <h3 id="11-1-1-什么是流式执行">11.1.1. 什么是流式执行</h3>
@@ -6475,6 +6708,7 @@ Name: get_weather
   <entry>
     <title>04-LangGraph中断与工具与部署</title>
     <url>/2025/05/22/langgraph-interrupt-tools-deployment/</url>
+    <categories><category>LangGraph</category></categories>
     <content><![CDATA[<h1 id="8-中断">8. 中断</h1>
 <p><strong><code>LangGraph</code></strong> 提供了两种中断机制：</p>
 <ul>
@@ -9776,6 +10010,7 @@ Name: get_weather
   <entry>
     <title>03-LangGraph持久化与记忆管理</title>
     <url>/2025/05/16/langgraph-persistence-memory/</url>
+    <categories><category>LangGraph</category></categories>
     <content><![CDATA[<h1 id="6-持久化机制和可恢复执行">6. 持久化机制和可恢复执行</h1>
 <h2 id="6-1-概述">6.1. 概述</h2>
 <h3 id="6-1-1-什么是可恢复执行">6.1.1. 什么是可恢复执行</h3>
@@ -14164,6 +14399,7 @@ SET client_encoding = 'UTF8';
   <entry>
     <title>02-LangGraph控制流与节点执行</title>
     <url>/2025/05/14/langgraph-control-flow/</url>
+    <categories><category>LangGraph</category></categories>
     <content><![CDATA[<h1 id="4-控制流">4. 控制流</h1>
 <h2 id="4-1-顺序结构">4.1. 顺序结构</h2>
 <h3 id="4-1-1-add_edge">4.1.1. add_edge</h3>
@@ -16018,13 +16254,13 @@ final_answer:  查询成功！以下是结果汇总：
 ---
 
 杭州今天天气不错，晴朗舒适，适合外出活动！而AI领域似乎又有了新的模型发布动态。您还想了解其他信息吗？
-================================[1m System Message [0m================================
+================================ System Message ================================
 
 如果工具调用失败，必须重新调用直至成功
-================================[1m Human Message [0m=================================
+================================ Human Message =================================
 
 帮我查询杭州当日天气和AI热点
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 好的，我来同时查询杭州的天气和AI热点。
 Tool Calls:
@@ -16036,13 +16272,13 @@ Tool Calls:
  Call ID: call_01_clcon3yt50HhIKGKBaxl4926
   Args:
     domain: AI
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 
 网络波动，调用失败，请重试
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 
 网络波动，调用失败，请重试
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 两次调用都因网络波动失败了，让我重新尝试查询。
 Tool Calls:
@@ -16054,14 +16290,14 @@ Tool Calls:
  Call ID: call_01_ENBOMtrHXaJn7u1o7PPS6090
   Args:
     domain: AI
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 
 网络波动，调用失败，请重试
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 Name: get_news
 
 Anthropic 发布了 Claude Opus-4.8，但通过 API 用中文向它发送“你是谁？”时，大多数情况下返回的却是“Qwen”或“Deepseek”。
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 天气查询仍然失败，我再次尝试查询天气。
 Tool Calls:
@@ -16069,20 +16305,20 @@ Tool Calls:
  Call ID: call_00_BSSyk3lOTQxZEzXLmbJr7873
   Args:
     city: 杭州
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 
 网络波动，调用失败，请重试
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 Tool Calls:
   get_weather (call_00_WQZzpmwpfIQfGjkO98752270)
  Call ID: call_00_WQZzpmwpfIQfGjkO98752270
   Args:
     city: 杭州
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 Name: get_weather
 
 杭州 今天天气晴朗，东南风三级，气温 25~30 ℃
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 查询成功！以下是结果汇总：
 
@@ -16117,13 +16353,13 @@ final_answer:  查询成功！以下是您需要的信息：
 ---
 
 如果您想查询其他城市的天气，也可以告诉我哦！
-================================[1m System Message [0m================================
+================================ System Message ================================
 
 如果工具调用失败，必须重新调用直至成功
-================================[1m Human Message [0m=================================
+================================ Human Message =================================
 
 帮我查询当日天气和食品安全相关的热点
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 好的，我来同时查询当日天气和食品安全相关的热点。
 Tool Calls:
@@ -16135,14 +16371,14 @@ Tool Calls:
  Call ID: call_01_rbFBctitbMLZQivR1TYd2949
   Args:
     domain: 食品安全
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 
 网络波动，调用失败，请重试
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 Name: get_news
 
 双汇发展子公司猪肉产品被抽检出抗生素超标37.5倍
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 天气查询因为网络波动失败了，我重新查询一下天气信息。
 Tool Calls:
@@ -16150,11 +16386,11 @@ Tool Calls:
  Call ID: call_00_fWmSdUOseojF7PADvgOA7804
   Args:
     city: 北京
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 Name: get_weather
 
 北京 今天天气晴朗，东南风三级，气温 25~30 ℃
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 查询成功！以下是您需要的信息：
 
@@ -16384,13 +16620,13 @@ final_answer:  以下是查询结果：
 ---
 
 看起来杭州今天天气不错，适合外出活动！而AI领域这则关于Claude的有趣现象也引发了不少讨论。还有其他想了解的吗？
-================================[1m System Message [0m================================
+================================ System Message ================================
 
 如果工具调用失败，必须重新调用直至成功
-================================[1m Human Message [0m=================================
+================================ Human Message =================================
 
 帮我查询杭州当日天气和AI热点
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 好的，我来同时查询杭州的天气和AI热点。
 Tool Calls:
@@ -16402,14 +16638,14 @@ Tool Calls:
  Call ID: call_01_5hXZth3YLTZFZZKE48i62455
   Args:
     domain: AI
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 
 网络波动，调用失败，请重试
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 Name: get_news
 
 Anthropic 发布了 Claude Opus-4.8，但通过 API 用中文向它发送“你是谁？”时，大多数情况下返回的却是“Qwen”或“Deepseek”。
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 天气查询遇到了网络波动，我重新尝试一下。
 Tool Calls:
@@ -16417,10 +16653,10 @@ Tool Calls:
  Call ID: call_00_ooZcTsB9ntQRU3tXDrVj7186
   Args:
     city: 杭州
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 
 网络波动，调用失败，请重试
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 再次重试：
 Tool Calls:
@@ -16428,11 +16664,11 @@ Tool Calls:
  Call ID: call_00_EwVrJmFUZaYZfvkOxveK7822
   Args:
     city: 杭州
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 Name: get_weather
 
 杭州 今天天气晴朗，东南风三级，气温 25~30 ℃
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 以下是查询结果：
 
@@ -16463,13 +16699,13 @@ final_answer:  非常抱歉，天气查询接口持续出现网络波动，暂�
 
 ### 🌤️ 天气查询
 天气接口当前多次重试均因网络波动失败，暂时无法获取当日天气信息，建议稍后再尝试查询。
-================================[1m System Message [0m================================
+================================ System Message ================================
 
 如果工具调用失败，必须重新调用直至成功
-================================[1m Human Message [0m=================================
+================================ Human Message =================================
 
 帮我查询当日天气和食品安全相关的热点
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 我来为你查询当日天气和食品安全相关的热点。
 Tool Calls:
@@ -16481,14 +16717,14 @@ Tool Calls:
  Call ID: call_01_YkzloPKV0DVwL1r5nBgi8164
   Args:
     domain: 食品安全
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 
 网络波动，调用失败，请重试
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 Name: get_news
 
 双汇发展子公司猪肉产品被抽检出抗生素超标37.5倍
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 天气查询遇到网络波动，我来重试一下。
 Tool Calls:
@@ -16496,28 +16732,28 @@ Tool Calls:
  Call ID: call_00_MjNdBAQz2gW6EzZavsZ91123
   Args:
     city: 北京
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 
 网络波动，调用失败，请重试
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 Tool Calls:
   get_weather (call_00_pkcSelcAJiFDNpU7II0d9212)
  Call ID: call_00_pkcSelcAJiFDNpU7II0d9212
   Args:
     city: 北京
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 
 网络波动，调用失败，请重试
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 Tool Calls:
   get_weather (call_00_QKgt5xYTos0H1c6CIS9a6172)
  Call ID: call_00_QKgt5xYTos0H1c6CIS9a6172
   Args:
     city: 北京
-=================================[1m Tool Message [0m=================================
+================================= Tool Message =================================
 
 网络波动，调用失败，请重试
-==================================[1m Ai Message [0m==================================
+================================== Ai Message ==================================
 
 非常抱歉，天气查询接口持续出现网络波动，暂时无法获取到天气信息。以下是目前已获取到的信息：
 
@@ -17680,6 +17916,7 @@ builder.add_node(
   <entry>
     <title>01-LangGraph基础</title>
     <url>/2025/05/13/langgraph-overview/</url>
+    <categories><category>LangGraph</category></categories>
     <content><![CDATA[<h1 id="1-langgraph总览">1. LangGraph总览</h1>
 <p>LangGraph 运行时底层基于自研的 Pregel 运行时，其核心思想借鉴了 Google Pregel 计算模型，用于组织和执行复杂的图计算流程。</p>
 <h2 id="1-0-langgraph-和-langchain-的版本迭代及定位">1.0. <code>LangGraph</code>和<code>LangChain</code>的版本迭代及定位</h2>

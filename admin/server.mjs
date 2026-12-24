@@ -247,6 +247,7 @@ async function savePost(input) {
     updatedDatetime: `${updated}T${updatedTime}:00+08:00`,
     summary: String(input.summary || '').trim(),
     tags: normalizeTags(input.tags),
+    ...(existing?.topics ? { topics: existing.topics } : {}),
     minutes: Math.max(1, Number.parseInt(input.minutes, 10) || 1),
     contentFormat
   };
