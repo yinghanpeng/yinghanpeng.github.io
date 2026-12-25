@@ -1,5 +1,27 @@
 [
   {
+    "title": "AI 写完了商品页，新品为什么还在等周会？",
+    "url": "/2026/12/25/ai-judgment-bandwidth/",
+    "date": "2026-12-25",
+    "datetime": "2026-12-25T16:25:31+08:00",
+    "updated": "2026-12-25",
+    "updatedDatetime": "2026-12-25T16:25:31+08:00",
+    "summary": "文案提前三天交齐，新品依然等到周五才获批。借高勇提出的“判断带宽”，把商品页检查、定价和备货放进一张表，看哪些决定可以交给一线，哪些需要升级处理。",
+    "tags": [
+      "组织设计",
+      "判断带宽",
+      "判断权地图",
+      "成果单元",
+      "原文导读"
+    ],
+    "topics": [
+      "enterprise"
+    ],
+    "minutes": 3,
+    "contentFormat": "markdown",
+    "contentFile": "content/posts/2026-12-25-ai-judgment-bandwidth.md"
+  },
+  {
     "title": "制造业 FDE 实战，一张新图纸怎么用到三套库？",
     "url": "/2026/12/24/fde-manufacturing/",
     "date": "2026-12-24",
