@@ -1,5 +1,30 @@
 [
   {
+    "title": "缺货预警之后，谁能调货？从 Palantir 的 33 个案例看 FDE 交付",
+    "url": "/2026/12/29/palantir-fde-acceptance/",
+    "date": "2026-12-29",
+    "datetime": "2026-12-29T13:59:04+08:00",
+    "updated": "2026-12-29",
+    "updatedDatetime": "2026-12-29T13:59:04+08:00",
+    "summary": "仓库里有 200 箱，能调走的却只有 50 箱。选读 Palantir 的备件管理、跨仓调拨和 ERP 迁移案例，把现场经验写成业务规则，再用一笔临时订单检验系统。",
+    "tags": [
+      "FDE",
+      "Palantir",
+      "AIPCon",
+      "业务本体",
+      "供应链",
+      "原文导读"
+    ],
+    "topics": [
+      "fde",
+      "ontology",
+      "enterprise"
+    ],
+    "minutes": 3,
+    "contentFormat": "markdown",
+    "contentFile": "content/posts/2026-12-29-palantir-fde-acceptance.md"
+  },
+  {
     "title": "AI 写完了商品页，新品为什么还在等周会？",
     "url": "/2026/12/25/ai-judgment-bandwidth/",
     "date": "2026-12-25",
