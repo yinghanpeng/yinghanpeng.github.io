@@ -1,5 +1,29 @@
 [
   {
+    "title": "淘宝交易团队为什么把 AI 编程流程收回到一个 Skill 入口？",
+    "url": "/2026/12/30/taobao-ai-coding-harness/",
+    "date": "2026-12-30",
+    "datetime": "2026-12-30T16:55:38+08:00",
+    "updated": "2026-12-30",
+    "updatedDatetime": "2026-12-30T16:55:38+08:00",
+    "summary": "AI 误改公共代码，补了提示词，第二天又犯。读淘宝交易团队的研发复盘，拆开看模型、脚本和评审人各自能查出什么，再用一组对照实验衡量多轮审核的价值。",
+    "tags": [
+      "AI Coding",
+      "淘宝交易",
+      "Skill",
+      "Harness",
+      "代码评审",
+      "原文导读"
+    ],
+    "topics": [
+      "coding",
+      "agent"
+    ],
+    "minutes": 4,
+    "contentFormat": "markdown",
+    "contentFile": "content/posts/2026-12-30-taobao-ai-coding-harness.md"
+  },
+  {
     "title": "缺货预警之后，谁能调货？从 Palantir 的 33 个案例看 FDE 交付",
     "url": "/2026/12/29/palantir-fde-acceptance/",
     "date": "2026-12-29",
